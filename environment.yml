@@ -3,19 +3,26 @@ channels:
   - conda-forge
 dependencies:
   - _python_abi3_support=1.0
+  - aiohappyeyeballs=2.7.1
+  - aiohttp=3.14.5
+  - aiosignal=1.4.0
   - annotated-doc=0.0.7
   - annotated-types=0.9.0
   - anyio=4.17.0
+  - attrs=26.1.0
   - backoff=2.2.1
   - bzip2=1.0.8
   - ca-certificates=2026.11.20
   - certifi=2026.11.20
+  - cffi=2.1.1
   - charset-normalizer=3.5.1
   - click=8.5.1
   - colorama=0.4.6
   - cpython=3.15.3
+  - cryptography=51.0.1
   - cyrus-sasl=2.1.28
   - deprecated=3.0.1
+  - distro=1.9.0
   - dnspython=2.9.2
   - email-validator=2.4.0
   - email_validator=2.4.0
@@ -23,6 +30,9 @@ dependencies:
   - fastapi-cli=0.0.35
   - fastapi-core=0.170.6
   - fastar=0.12.0
+  - frozenlist=1.8.0
+  - google-auth=2.63.7
+  - google-genai=3.12.0
   - googleapis-common-protos=1.76.0
   - h11=0.16.0
   - h2=4.4.1
@@ -51,6 +61,7 @@ dependencies:
   - markdown-it-py=4.4.0
   - markupsafe=3.0.4
   - mdurl=0.1.2
+  - multidict=7.3.0
   - ncurses=6.6
   - openldap=2.7.2
   - openssl=3.6.5
@@ -63,9 +74,13 @@ dependencies:
   - opentelemetry-sdk=1.46.2
   - opentelemetry-semantic-conventions=0.67b2
   - pip=26.3.1
+  - propcache=0.5.4
   - protobuf=7.37.1
   - psycopg=3.3.11
   - psycopg-c=3.3.11
+  - pyasn1=0.6.5
+  - pyasn1-modules=0.4.2
+  - pycparser=3.12
   - pydantic=2.14.4
   - pydantic-core=2.50.5
   - pydantic-extra-types=2.11.1
@@ -78,14 +93,17 @@ dependencies:
   - python-gil=3.15.3
   - python-multipart=0.0.37
   - python_abi=3.15
+  - pyu2f=0.1.5
   - pyyaml=6.0.5
   - requests=2.34.2
   - rich=15.0.0
   - rich-toolkit=0.20.6
   - ruff=0.17.8
   - shellingham=1.5.4
+  - six=1.17.0
   - sniffio=1.3.1
   - starlette=1.11.2
+  - tenacity=9.1.4
   - tk=8.6.13
   - truststore=0.10.5
   - typer=0.33.0
@@ -101,6 +119,7 @@ dependencies:
   - websockets=17.4
   - wrapt=2.5.2
   - yaml=0.2.7
+  - yarl=1.25.1
   - zstd=1.6.0
   - pip:
       - psycopg-pool==3.3.4
