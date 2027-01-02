@@ -6,6 +6,7 @@ from groq import AsyncGroq
 
 from app.core.config import settings
 from app.core.database import create_pool, init_db
+from app.core.state import AppState
 
 
 @asynccontextmanager
@@ -27,3 +28,4 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="RAG Chatbot API", lifespan=lifespan)
+app.state = AppState()
