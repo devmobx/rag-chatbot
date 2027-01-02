@@ -1,7 +1,9 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from google.genai import Client, types
 from groq import AsyncGroq
 
@@ -10,6 +12,8 @@ from app.core.database import create_pool, init_db
 from app.core.exceptions import register_exception_handlers
 from app.ingest.router import router as ingest_router
 from app.query.router import router as query_router
+
+STATIC_DIR = Path(__file__).parent.parent / "static"
 
 
 @asynccontextmanager
@@ -37,3 +41,5 @@ register_exception_handlers(app)
 
 app.include_router(ingest_router)
 app.include_router(query_router)
+
+app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
