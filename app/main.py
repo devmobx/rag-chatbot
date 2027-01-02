@@ -1,3 +1,4 @@
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -6,10 +7,13 @@ from groq import AsyncGroq
 
 from app.core.config import AppState, settings
 from app.core.database import create_pool, init_db
+from app.core.exceptions import register_exception_handlers
+from app.ingest.router import router as ingest_router
+from app.query.router import router as query_router
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     async with Client(
         api_key=settings.gemini_api_key,
@@ -28,3 +32,8 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="RAG Chatbot API", lifespan=lifespan)
 app.state = AppState()
+
+register_exception_handlers(app)
+
+app.include_router(ingest_router)
+app.include_router(query_router)

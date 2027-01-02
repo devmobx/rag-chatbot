@@ -37,7 +37,6 @@ class Settings(BaseSettings):
     database_url: str
     database_pool_min: int = 2
     database_pool_max: int = 10
-    port: int = 3000
 
     model_config = {"env_file": Path(__file__).parents[2] / ".env"}
 
