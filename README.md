@@ -90,6 +90,12 @@ curl http://localhost:8000/query \
   -d '{"question": "What is this document about?"}'
 ```
 
+#### Check health
+
+```bash
+curl http://localhost:8000/health
+```
+
 ### Swagger docs
 
 `http://localhost:8000/docs`
@@ -104,6 +110,9 @@ app/
 │   ├── dependencies.py   # FastAPI dependency aliases
 │   ├── embeddings.py     # Gemini embedding + Groq generation
 │   └── exceptions.py     # Domain exceptions + handlers
+├── health/
+│   ├── router.py         # GET /health
+│   └── schemas.py
 ├── ingest/
 │   ├── router.py         # POST /ingest
 │   ├── schemas.py
