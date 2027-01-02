@@ -27,5 +27,5 @@ async def init_db(pool: AsyncConnectionPool) -> None:
                     source TEXT NOT NULL,
                     embedding VECTOR({dim})
                 )
-            """).format(dim=sql.Literal(settings.output_dim))
+            """).format(dim=sql.Literal(settings.embedding_dimensions))
         )

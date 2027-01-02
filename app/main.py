@@ -4,9 +4,8 @@ from fastapi import FastAPI
 from google.genai import Client, types
 from groq import AsyncGroq
 
-from app.core.config import settings
+from app.core.config import AppState, settings
 from app.core.database import create_pool, init_db
-from app.core.state import AppState
 
 
 @asynccontextmanager

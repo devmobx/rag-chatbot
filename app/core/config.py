@@ -1,8 +1,18 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+from google.genai.client import AsyncClient
+from groq import AsyncGroq
+from psycopg_pool import AsyncConnectionPool
 from pydantic import field_validator
 from pydantic_settings import BaseSettings
+from starlette.datastructures import State
+
+
+class AppState(State):
+    gemini: AsyncClient
+    groq: AsyncGroq
+    pool: AsyncConnectionPool
 
 
 @dataclass(frozen=True)
@@ -20,6 +30,7 @@ class Settings(BaseSettings):
     gemini_api_key: str
     embedding_model: str
     groq_api_key: str
+    large_language_model: str
     postgres_user: str
     postgres_password: str
     postgres_db: str
@@ -42,7 +53,7 @@ class Settings(BaseSettings):
         return v
 
     @property
-    def output_dim(self) -> int:
+    def embedding_dimensions(self) -> int:
         return EMBEDDING_MODELS_CONFIG[self.embedding_model].output_dimension
 
 

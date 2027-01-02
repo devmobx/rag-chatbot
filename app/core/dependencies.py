@@ -7,7 +7,7 @@ from groq import AsyncGroq
 from psycopg import AsyncConnection
 from psycopg.rows import DictRow
 
-from app.core.state import AppState
+from app.core.config import AppState
 
 
 def _state(request: Request) -> AppState:

@@ -6,18 +6,7 @@ from psycopg import AsyncConnection
 from psycopg.rows import DictRow
 from pypdf import PdfReader
 
-from app.core.config import settings
-from app.utils import chunk_text
-
-
-async def embed_text(gemini: AsyncClient, text: str) -> list[float]:
-    response = await gemini.models.embed_content(
-        model=settings.embedding_model, contents=text
-    )
-    if not response.embeddings:
-        raise ValueError("No embeddings returned from Gemini")
-
-    return response.embeddings[0].values or []
+from app.core.embeddings import chunk_text, embed_text
 
 
 async def ingest_document(
