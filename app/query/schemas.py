@@ -8,4 +8,4 @@ class QueryRequest(BaseModel):
 class QueryResponse(BaseModel):
     answer: str
     sources: list[str]
-    top_similarity: float
+    top_similarity: float | None = None

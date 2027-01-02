@@ -10,6 +10,7 @@ from groq import AsyncGroq
 from app.core.config import AppState, settings
 from app.core.database import create_pool, init_db
 from app.core.exceptions import register_exception_handlers
+from app.health.router import router as health_router
 from app.ingest.router import router as ingest_router
 from app.query.router import router as query_router
 
@@ -39,6 +40,7 @@ app.state = AppState()
 
 register_exception_handlers(app)
 
+app.include_router(health_router)
 app.include_router(ingest_router)
 app.include_router(query_router)
 
