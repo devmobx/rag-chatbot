@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: rag_chatbot_user
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: rag_chatbot_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      GEMINI_API_KEY: test_key
+      EMBEDDING_MODEL: gemini-embedding-2
+      GROQ_API_KEY: test_key
+      LARGE_LANGUAGE_MODEL: openai/gpt-oss-20b
+      POSTGRES_USER: rag_chatbot_user
+      POSTGRES_PASSWORD: test_password
+      POSTGRES_DB: rag_chatbot_db
+      DATABASE_URL: postgresql://rag_chatbot_user:test_password@localhost:5432/rag_chatbot_db
+      DATABASE_POOL_MIN: 2
+      DATABASE_POOL_MAX: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up conda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: rag-chatbot
+          environment-file: environment.yml
+          auto-activate-base: false
+
+      - name: Run tests
+        shell: bash -el {0}
+        run: pytest -v
